@@ -20,6 +20,9 @@ MEDIA = os.path.join(ROOT, "media")
 I18N = os.path.join(ROOT, "i18n.json")
 DIST = os.path.join(ROOT, "dist")
 DIST_MEDIA = os.path.join(DIST, "media")
+# The English page is a hand-made static design: site-en/index.html + site-en/media/.
+# When it exists it replaces the template-built English page (Spanish still comes from template.html).
+SITE_EN = os.path.join(ROOT, "site-en")
 
 # One page per language. English is the root of ugc.iamselenia.com; Spanish lives in
 # dist/es/, which vercel.json serves as the root of ugc-es.iamselenia.com.
@@ -189,6 +192,19 @@ def render(strings, reels, links, handle, media_index, missing, no_preview):
     return page, len(gallery_cards)
 
 
+def use_static_english():
+    """Publish site-en/ as the English page (root of ugc.iamselenia.com) and copy its media."""
+    src_media = os.path.join(SITE_EN, "media")
+    copied = 0
+    for fname in sorted(os.listdir(src_media)):
+        if not fname.startswith("."):
+            shutil.copy2(os.path.join(src_media, fname), os.path.join(DIST_MEDIA, fname))
+            copied += 1
+    for rel in LANGS["en"]["out"]:
+        shutil.copy2(os.path.join(SITE_EN, "index.html"), os.path.join(DIST, rel))
+    print(f"[en] static design site-en/index.html -> {' + '.join('dist/' + r for r in LANGS['en']['out'])}, {copied} media files")
+
+
 def main():
     with open(CONFIG, encoding="utf-8") as fh:
         cfg = json.load(fh)
@@ -222,6 +238,9 @@ def main():
                 fh.write(page)
         size_kb = len(page.encode("utf-8")) / 1024.0
         print(f"[{lang}] {' + '.join('dist/' + r for r in setup['out'])} -> {size_kb:.1f} KB, {count} videos")
+
+    if os.path.exists(os.path.join(SITE_EN, "index.html")):
+        use_static_english()
 
     if no_preview:
         print("Phone feed uses the full video for: %s  (run: python3 make_previews.py)" % ", ".join(no_preview))
