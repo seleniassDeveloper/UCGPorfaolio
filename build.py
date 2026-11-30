@@ -23,6 +23,9 @@ DIST_MEDIA = os.path.join(DIST, "media")
 # The English page is a hand-made static design: site-en/index.html + site-en/media/.
 # When it exists it replaces the template-built English page (Spanish still comes from template.html).
 SITE_EN = os.path.join(ROOT, "site-en")
+# Same for Spanish: site-es/index.html is the new design with the @seleedev reels. Its media
+# (reel-es-*) is published from media/ by the template pass, and it shares site-en/media/.
+SITE_ES = os.path.join(ROOT, "site-es")
 
 # One page per language. English is the root of ugc.iamselenia.com; Spanish lives in
 # dist/es/, which vercel.json serves as the root of ugc-es.iamselenia.com.
@@ -241,6 +244,11 @@ def main():
 
     if os.path.exists(os.path.join(SITE_EN, "index.html")):
         use_static_english()
+
+    if os.path.exists(os.path.join(SITE_ES, "index.html")):
+        for rel in LANGS["es"]["out"]:
+            shutil.copy2(os.path.join(SITE_ES, "index.html"), os.path.join(DIST, rel))
+        print(f"[es] static design site-es/index.html -> {' + '.join('dist/' + r for r in LANGS['es']['out'])}")
 
     if no_preview:
         print("Phone feed uses the full video for: %s  (run: python3 make_previews.py)" % ", ".join(no_preview))
