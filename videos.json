@@ -265,6 +265,17 @@
       "format": "Storytelling",
       "tiktok": "7690403299878636807",
       "status": "published"
+    },
+    {
+      "id": "reel-es-07",
+      "brand": "Ritmo",
+      "title": "Tinder y Strava tuvieron un bebé",
+      "category": "apps",
+      "file": "media/reel-es-07.mp4",
+      "poster": "media/reel-es-07.jpg",
+      "duration": "0:08",
+      "format": "Hook + demo en pantalla",
+      "status": "published"
     }
   ]
 }
