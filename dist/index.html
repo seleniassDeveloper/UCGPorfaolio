@@ -124,6 +124,15 @@ h2 { font-size: clamp(40px, 5vw, 68px); }
 .hint { position: absolute; z-index: 7; font: 400 30px/1 var(--script); color: var(--ink); white-space: nowrap; transform: rotate(-5deg); pointer-events: none; animation: fade .8s 1.6s both; }
 @keyframes fade { from { opacity: 0; transform: rotate(-5deg) translateY(8px); } }
 
+/* brands I've made videos for: one ink-coloured row of logos */
+.brands { background: var(--ice); border-bottom: 1px solid var(--line); padding-block: 30px; }
+.brands .wrap { display: flex; align-items: center; gap: 18px 44px; flex-wrap: wrap; justify-content: center; }
+.brands .bk { font: 500 12.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+.brands ul { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 22px 46px; margin: 0; padding: 0; list-style: none; }
+.brands li { display: block; height: var(--h); aspect-ratio: var(--ar); background: var(--ink); opacity: .82; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; transition: opacity .2s; }
+.brands li:hover { opacity: 1; }
+@media (max-width: 860px) { .brands { padding-block: 24px; } .brands .wrap { flex-direction: column; gap: 16px; } .brands ul { gap: 18px 30px; } .brands li { height: calc(var(--h) * .82); } }
+
 /* work */
 .work { padding-block: 84px 72px; background: var(--grain), var(--ice); }
 .whead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
@@ -334,6 +343,10 @@ footer { padding: 26px 24px 34px; text-align: center; font-size: 13.5px; color: 
   </div>
   <span class="hint" id="hint">peek under the hood</span>
   <button class="inspect" id="inspect" type="button" aria-pressed="false">&lt;/&gt; view source</button>
+</section>
+
+<section class="brands" aria-label="Brands I&rsquo;ve made videos for">
+  <div class="wrap"><span class="bk">Brands I&rsquo;ve made videos for</span><ul><li role="img" aria-label="Lingopie" style="--src:url(media/logo-lingopie.svg);--ar:138/32;--h:28px"></li><li role="img" aria-label="Spice Club" style="--src:url(media/logo-spice-club.png);--ar:385/427;--h:48px"></li><li role="img" aria-label="ClassFactor" style="--src:url(media/logo-classfactor.svg);--ar:908.83/215.25;--h:30px"></li><li role="img" aria-label="Lovable" style="--src:url(media/logo-lovable.svg);--ar:911/155;--h:24px"></li><li role="img" aria-label="CapCut" style="--src:url(media/logo-capcut.svg);--ar:106/20;--h:24px"></li></ul></div>
 </section>
 
 <section class="work" id="work">
