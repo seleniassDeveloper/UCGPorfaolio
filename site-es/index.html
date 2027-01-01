@@ -88,6 +88,10 @@ h2 { font-size: clamp(40px, 5vw, 68px); }
 .ph::before { content: ""; position: absolute; top: 11px; left: 50%; width: 30%; height: 8px; transform: translateX(-50%); border-radius: 99px; background: var(--bezel); z-index: 2; }
 .ph .tag { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); white-space: nowrap; font: 400 16px var(--display); text-transform: uppercase; letter-spacing: .03em; }
 .ph .snd { position: absolute; right: 12px; bottom: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.9); color: var(--ink); font-size: 13px; z-index: 2; pointer-events: none; }
+.ph .views { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2; white-space: nowrap; font: 700 12.5px/1 var(--sans); color: var(--navy); background: var(--butter); padding: 8px 11px; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.ph .views:hover { background: #fff; }
+.card .ph .views { top: 30px; bottom: auto; }
+.xray .ph .views { background: transparent; color: var(--butter); border: 1px dashed var(--butter); box-shadow: none; }
 .ph1 { left: 2%; top: 12%; transform: rotate(-7deg); }
 .ph2 { right: 3%; top: 0; transform: rotate(6deg); }
 .ph3 { right: 0; bottom: 9%; transform: rotate(-4deg); z-index: 3; }
@@ -242,6 +246,8 @@ footer { padding: 26px 24px 34px; text-align: center; font-size: 13.5px; color: 
   .ph { width: 98px; border-radius: 18px; padding: 4px; }
   .ph video, .ph img.pv { border-radius: 14px; }
   .ph .tag { font-size: 13px; bottom: -26px; }
+  .ph .views { font-size: 10px; padding: 6px 7px; bottom: 9px; }
+  .card .ph .views { font-size: 12px; padding: 7px 10px; top: 24px; }
   .ph1 { left: 0; top: 30%; }
   .ph2 { right: 0; top: 6%; }
   .ph3 { right: 2%; bottom: 10%; }
@@ -321,7 +327,7 @@ footer { padding: 26px 24px 34px; text-align: center; font-size: 13.5px; color: 
     <div class="stage" id="stage">
       <p class="hi hi-top" aria-hidden="true">Hola, soy Selenia</p>
       <div class="me" data-x="img.portrait"><img src="/media/selenia.webp" alt="Selenia Sánchez" width="472" height="1024"></div>
-      <div class="ph ph1" data-r="es-01" data-x="video · 9:16"><video src="/media/reel-es-01.preview.mp4" poster="/media/reel-es-01.jpg" muted loop playsinline preload="metadata" aria-label="Video de Cursor"></video><span class="snd">🔊</span><span class="tag">Cursor</span></div>
+      <div class="ph ph1" data-r="pinu" data-x="video · 9:16"><video src="/media/reel-pinu.preview.mp4" poster="/media/reel-pinu.jpg" muted loop playsinline preload="metadata" aria-label="Video de Pinu"></video><a class="views" href="https://www.instagram.com/ingleswithsele/reel/DhfquoVPdpA/" target="_blank" rel="noopener" aria-label="+294 mil vistas. Ver en Instagram">+294 mil vistas</a><span class="tag">Pinu</span></div>
       <div class="ph ph2" data-r="es-02" data-x="video · 9:16"><video src="/media/reel-es-02.preview.mp4" poster="/media/reel-es-02.jpg" muted loop playsinline preload="metadata" aria-label="Video comparando Lovable, Replit y Bolt"></video><span class="snd">🔊</span><span class="tag">Lovable vs Bolt</span></div>
       <div class="ph ph3" data-r="es-03" data-x="video · 9:16"><video src="/media/reel-es-03.preview.mp4" poster="/media/reel-es-03.jpg" muted loop playsinline preload="metadata" aria-label="Video de PulsePost"></video><span class="snd">🔊</span><span class="tag">PulsePost</span></div>
       <pre class="xo code"><b>const</b> selenia = {
@@ -415,6 +421,7 @@ footer { padding: 26px 24px 34px; text-align: center; font-size: 13.5px; color: 
 
 <script>
 const REELS = [
+  { id: "pinu", brand: "Pinu · App para aprender inglés", fmt: "Meme + mini lección · Las letras que no suenan en inglés", dur: "0:07", views: "+294 mil vistas", url: "https://www.instagram.com/ingleswithsele/reel/DhfquoVPdpA/" },
   { id: "es-01", brand: "Cursor · Sigue trabajando solo", fmt: "Reseña · Volví a Cursor y lo dejé trabajar solo", dur: "0:41" },
   { id: "es-02", brand: "Lovable vs Replit vs Bolt", fmt: "Comparativa · 3 IAs, el mismo problema", dur: "1:47" },
   { id: "es-03", brand: "PulsePost · Cómo nació", fmt: "Historia de producto · Del problema real al sistema", dur: "0:30" },
@@ -428,7 +435,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // work row: two copies of the set so it can drift forever; pauses on hover, touch, play or offscreen
 (() => {
   const g = document.getElementById("grid");
-  const card = (r, dup) => `<article class="card"${dup ? ' aria-hidden="true"' : ""}><div class="ph"><video poster="/media/reel-${r.id}.jpg" data-src="/media/reel-${r.id}.mp4" playsinline preload="none"></video><span class="dur">${r.dur}</span><button class="play" type="button"${dup ? ' tabindex="-1"' : ""} aria-label="Reproducir el video de ${r.brand.split(" · ")[0]}"><svg viewBox="0 0 20 22"><path d="M2 1.5v19L19 11z" fill="currentColor"/></svg></button></div><h3>${r.brand}</h3><p>${r.fmt}</p></article>`;
+  const card = (r, dup) => `<article class="card"${dup ? ' aria-hidden="true"' : ""}><div class="ph"><video poster="/media/reel-${r.id}.jpg" data-src="/media/reel-${r.id}.mp4" playsinline preload="none"></video><span class="dur">${r.dur}</span>${r.views ? `<a class="views" href="${r.url}" target="_blank" rel="noopener"${dup ? ' tabindex="-1"' : ""} aria-label="${r.views}. Ver en Instagram">${r.views}</a>` : ""}<button class="play" type="button"${dup ? ' tabindex="-1"' : ""} aria-label="Reproducir el video de ${r.brand.split(" · ")[0]}"><svg viewBox="0 0 20 22"><path d="M2 1.5v19L19 11z" fill="currentColor"/></svg></button></div><h3>${r.brand}</h3><p>${r.fmt}</p></article>`;
   g.innerHTML = REELS.map(r => card(r)).join("") + REELS.map(r => card(r, 1)).join("") + REELS.map(r => card(r, 1)).join("");
   let hover = false, touch = 0, playing = 0, seen = true, pos = 0, last = performance.now();
   const stopAll = except => document.querySelectorAll("video").forEach(v => { if (v !== except && !v.muted) { v.pause(); } });
@@ -460,7 +467,9 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // hero reels: tap for sound (switches to the full cut), tap again to pause
 document.querySelectorAll(".stage .ph").forEach(p => {
   const v = p.querySelector("video"), snd = p.querySelector(".snd");
-  p.addEventListener("click", () => {
+  p.addEventListener("click", e => {
+    if (e.target.closest(".views")) return;
+    if (!snd) { v.paused ? v.play() : v.pause(); return; }
     if (v.muted) {
       document.querySelectorAll("video").forEach(o => { if (o !== v && !o.muted) o.pause(); });
       v.src = `/media/reel-${p.dataset.r}.mp4`; v.loop = false; v.muted = false; v.play(); snd.textContent = "❚❚";
